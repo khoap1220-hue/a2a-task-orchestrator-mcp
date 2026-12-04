@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.khoap1220-hue/a2a-task-orchestrator-mcp",
+  "title": "A2A v1.0.1 Multi-Agent Task Orchestrator, DAG & Webhook Guard",
+  "description": "Zero-dep A2A v1.0.1 task FSM orchestrator, multi-agent agent-card DAG & SSRF webhook guard.",
+  "version": "1.0.0",
+  "websiteUrl": "https://khoaphan.dev/a2a-iq/?ref=mcp-registry-a2a-task-orchestrator-mcp",
+  "repository": {
+    "url": "https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/khoap1220-hue/a2a-task-orchestrator-mcp/v1.0.0/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp/releases/download/v1.0.0/a2a-task-orchestrator-mcp.mcpb",
+      "fileSha256": "3be417027e114a47aa884793dafa3dbb0fc51c3341a8c43b74ac9b419fdcc5f2",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

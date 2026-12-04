@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a2a-task-orchestrator-mcp"
+version = "1.0.0"
+description = "Zero-dependency SQLite-WAL A2A v1.0.1 Task FSM Orchestrator, Multi-Agent agent-card DAG Validator & SSRF/Replay-Safe Push-Webhook Guard (.mcpb)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Khoa Phan" },
+]
+keywords = [
+    "a2a",
+    "agent-card",
+    "agent2agent",
+    "ai-agents",
+    "dag",
+    "fsm",
+    "hmac",
+    "mcp",
+    "mcp-server",
+    "mcpb",
+    "multi-agent",
+    "orchestrator",
+    "sqlite-wal",
+    "ssrf",
+    "webhooks",
+    "zero-dependencies",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database :: Database Engines/Servers",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+a2a-task-orchestrator-mcp = "a2a_task_orchestrator_mcp.cli:main"
+a2a-task-orchestrator-mcp-server = "a2a_task_orchestrator_mcp.mcp_server:main"
+
+[project.urls]
+Homepage = "https://khoaphan.dev/a2a-iq/"
+Repository = "https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp"
+Issues = "https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp/issues"
+Discussions = "https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp/discussions"
+Documentation = "https://khoaphan.dev/webhooks/?ref=gh-a2a-task-orchestrator-mcp"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="a2a-task-orchestrator-mcp Architecture Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d1f" />
+      <stop offset="52%" stop-color="#13193a" />
+      <stop offset="100%" stop-color="#0b1f33" />
+    </linearGradient>
+    <linearGradient id="accentCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#172042" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.96" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="420" rx="20" fill="url(#bgGrad)" />
+  <rect x="14" y="14" width="1172" height="392" rx="14" fill="none" stroke="#312e81" stroke-width="1.5" />
+
+  <!-- Header Badges -->
+  <rect x="44" y="34" width="230" height="28" rx="14" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.2" />
+  <text x="159" y="53" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">A2A v1.0.1 + .mcpb v0.3</text>
+
+  <rect x="288" y="34" width="248" height="28" rx="14" fill="#082f49" stroke="#22d3ee" stroke-width="1.2" />
+  <text x="412" y="53" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">100% STDLIB | 0 PIP DEPS</text>
+
+  <rect x="550" y="34" width="246" height="28" rx="14" fill="#064e3b" stroke="#10b981" stroke-width="1.2" />
+  <text x="673" y="53" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">SQLITE-WAL CAS | &lt;30MS BOOT</text>
+
+  <!-- Title & Subtitle -->
+  <text x="44" y="106" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="34" font-weight="800">a2a-task-orchestrator-mcp</text>
+  <text x="44" y="136" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16">Deterministic Multi-Agent A2A v1.0.1 Task FSM, Kahn DAG Scope Validator &amp; SSRF/HMAC Push-Webhook Guard</text>
+  <rect x="44" y="152" width="520" height="3" rx="1.5" fill="url(#accentCyan)" />
+
+  <!-- Pillar 1: SQLite-WAL Task FSM & CAS -->
+  <rect x="44" y="176" width="356" height="202" rx="14" fill="url(#cardGrad)" stroke="#4f46e5" stroke-width="1.5" />
+  <circle cx="72" cy="206" r="10" fill="#6366f1" />
+  <text x="92" y="211" fill="#e0e7ff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">1. A2A v1.0.1 Task FSM &amp; CAS Lock</text>
+  <text x="64" y="240" fill="#cbd5e1" font-family="ui-monospace, Consolas, monospace" font-size="12.5">SUBMITTED -&gt; WORKING -&gt; COMPLETED</text>
+  <text x="64" y="264" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">- Optimistic expected_version CAS</text>
+  <text x="64" y="286" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">- 0 TOCTOU terminal resurrection</text>
+  <text x="64" y="308" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">- SPEC_CLASS_13 tenant_id isolation</text>
+  <text x="64" y="330" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">- SHA-256 hash-chained DLP artifacts</text>
+  <rect x="64" y="344" width="316" height="22" rx="6" fill="#1e1b4b" />
+  <text x="222" y="359" fill="#818cf8" font-family="ui-monospace, Consolas, monospace" font-size="11.5" text-anchor="middle">CLAIMED_NEW | DEDUPED_EXISTING | CAS_OK</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="400" y1="277" x2="422" y2="277" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4,3" />
+
+  <!-- Pillar 2: Multi-Agent DAG Validator -->
+  <rect x="422" y="176" width="356" height="202" rx="14" fill="url(#cardGrad)" stroke="#0ea5e9" stroke-width="1.5" />
+  <circle cx="450" cy="206" r="10" fill="#0ea5e9" />
+  <text x="470" y="211" fill="#e0f2fe" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">2. Multi-Agent DAG &amp; Scope Guard</text>
+  <text x="442" y="240" fill="#67e8f9" font-family="ui-monospace, Consolas, monospace" font-size="12.5">Kahn TopoSort + Critical-Path SLA</text>
+  <text x="442" y="264" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">- Detects cycles &amp; latency overruns</text>
+  <text x="442" y="286" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">- S4-REJECT-005 HTTPS agent-card</text>
+  <text x="442" y="308" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">- Blocks child_scopes &gt; parent_scopes</text>
+  <text x="442" y="330" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">- Renders Mermaid flowchart &amp; FSM</text>
+  <rect x="442" y="344" width="316" height="22" rx="6" fill="#082f49" />
+  <text x="600" y="359" fill="#38bdf8" font-family="ui-monospace, Consolas, monospace" font-size="11.5" text-anchor="middle">0 CYCLES | ATTENUATED SCOPES | MERMAID</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="778" y1="277" x2="800" y2="277" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="4,3" />
+
+  <!-- Pillar 3: Push-Webhook SSRF & Replay Guard -->
+  <rect x="800" y="176" width="356" height="202" rx="14" fill="url(#cardGrad)" stroke="#14b8a6" stroke-width="1.5" />
+  <circle cx="828" cy="206" r="10" fill="#14b8a6" />
+  <text x="848" y="211" fill="#ccfbf1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">3. Push-Webhook SSRF &amp; HMAC</text>
+  <text x="820" y="240" fill="#5eead4" font-family="ui-monospace, Consolas, monospace" font-size="12.5">X-A2A-Notification-Signature</text>
+  <text x="820" y="264" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">- Blocks 169.254.0.0/16 IMDS &amp; RFC1918</text>
+  <text x="820" y="286" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">- Blocks ::1, fc00::/7 &amp; URL userinfo</text>
+  <text x="820" y="308" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">- Constant-time HMAC-SHA256 verify</text>
+  <text x="820" y="330" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">- (tenant_id, delivery_id) replay lock</text>
+  <rect x="820" y="344" width="316" height="22" rx="6" fill="#042f2e" />
+  <text x="978" y="359" fill="#2dd4bf" font-family="ui-monospace, Consolas, monospace" font-size="11.5" text-anchor="middle">SSRF_BLOCKED | REPLAY_SAFE | 7 TOOLS</text>
+</svg>

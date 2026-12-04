@@ -1,0 +1,127 @@
+{
+  "manifest_version": "0.3",
+  "name": "a2a-task-orchestrator-mcp",
+  "display_name": "A2A v1.0.1 Multi-Agent Task Orchestrator & Webhook Guard",
+  "version": "1.0.0",
+  "description": "Zero-dep A2A v1.0.1 task FSM orchestrator, multi-agent agent-card DAG & SSRF webhook guard.",
+  "long_description": "Self-contained Python >= 3.10 stdlib-only (dependencies = []) multi-agent A2A v1.0.1 Task Finite State Machine orchestrator for Claude Desktop, Cursor, Windsurf, and VS Code. Enforces tenant-isolated (SPEC_CLASS_13) SQLite-WAL optimistic CAS task state transitions across all 8 A2A v1.0.1 states with deterministic terminal-state immutability, appends DLP-scrubbed (SPEC_CLASS_14) SHA-256 hash-chained artifacts, audits pushNotificationConfig webhooks against SSRF (IMDS/loopback/RFC1918/IPv6) with constant-time HMAC-SHA256 signatures and replay locks, validates multi-agent DAG cycles, critical-path budgets, S4-REJECT-005 HTTPS agent-card compliance, and confused-deputy scope escalation, and renders Mermaid traces.",
+  "author": {
+    "name": "Khoa Phan",
+    "email": "khoa@khoaphan.dev",
+    "url": "https://khoaphan.dev/services/?ref=mcpb-a2a-task-orchestrator-mcp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp"
+  },
+  "homepage": "https://khoaphan.dev/a2a-iq/",
+  "documentation": "https://khoaphan.dev/a2a-iq/",
+  "support": "https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": [
+    "a2a",
+    "orchestrator",
+    "agent-card",
+    "multi-agent",
+    "mcp",
+    "mcpb",
+    "sqlite-wal",
+    "webhooks",
+    "ssrf",
+    "zero-dependencies"
+  ],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "user_config": {
+    "db_path": {
+      "type": "string",
+      "title": "SQLite WAL Database Path (Optional)",
+      "description": "Optional path to a persistent SQLite-WAL database file. Leave empty to default lazily to zero-disk-write :memory: storage.",
+      "required": false,
+      "sensitive": false
+    }
+  },
+  "tools": [
+    {
+      "name": "orchestrator_create_task",
+      "description": "Create a tenant-isolated (SPEC_CLASS_13) A2A v1.0.1 task in TASK_STATE_SUBMITTED with context_id, idempotency_key deduplication (CLAIMED_NEW vs DEDUPED_EXISTING), and version = 1."
+    },
+    {
+      "name": "orchestrator_transition_task",
+      "description": "Transition an A2A v1.0.1 task across official FSM states using atomic optimistic expected_version Compare-And-Swap (CAS) locking while deterministically rejecting transitions out of terminal states."
+    },
+    {
+      "name": "orchestrator_append_artifact",
+      "description": "Append a DLP-scrubbed (SPEC_CLASS_14) A2A Artifact to a task with tamper-evident SHA-256 hash chaining (prev_artifact_sha256 -> artifact_sha256)."
+    },
+    {
+      "name": "orchestrator_validate_push_webhook",
+      "description": "Audit A2A pushNotificationConfig webhook URLs & payloads against SSRF (loopback, RFC1918, AWS/GCP IMDS, IPv6, non-HTTPS, credentials), verify/mint constant-time HMAC-SHA256 X-A2A-Notification-Signature headers, and enforce (tenant_id, delivery_id) replay locks."
+    },
+    {
+      "name": "orchestrator_validate_agent_dag",
+      "description": "Validate multi-agent A2A execution DAGs via Kahn's topological sort (cycles, critical-path latency budget, S4-REJECT-005 HTTPS agent-card checks, and confused-deputy child_scopes - parent_scopes escalation)."
+    },
+    {
+      "name": "orchestrator_inspect_task_lineage",
+      "description": "Run a tenant-scoped query returning current task state, full CAS transition audit log, and cryptographic verify_artifact_chain tamper check."
+    },
+    {
+      "name": "orchestrator_render_mermaid_trace",
+      "description": "Render a GitHub-compatible Mermaid stateDiagram-v2 or flowchart LR visualization of a task's FSM transition history or validated multi-agent DAG."
+    }
+  ],
+  "prompts": [
+    {
+      "name": "design-and-validate-a2a-dag",
+      "description": "Design a multi-agent A2A execution DAG, validate Kahn topological order, S4-REJECT-005 HTTPS agent-card compliance, and scope attenuation, then render a Mermaid flowchart.",
+      "arguments": [
+        "workflow_goal",
+        "max_budget_ms"
+      ],
+      "text": "Design an A2A v1.0.1 multi-agent DAG for `${arguments.workflow_goal}` within `${arguments.max_budget_ms}` ms, validate it via `orchestrator_validate_agent_dag`, and render a diagram with `orchestrator_render_mermaid_trace`."
+    },
+    {
+      "name": "audit-push-notification-webhook",
+      "description": "Audit an A2A pushNotificationConfig webhook endpoint for SSRF hazards, HMAC-SHA256 X-A2A-Notification-Signature integrity, and (tenant_id, delivery_id) replay safety.",
+      "arguments": [
+        "tenant_id",
+        "webhook_url"
+      ],
+      "text": "Audit A2A push webhook `${arguments.webhook_url}` for tenant `${arguments.tenant_id}` using `orchestrator_validate_push_webhook` and summarize SSRF, HMAC-SHA256 signature, and replay-lock guarantees."
+    },
+    {
+      "name": "inspect-task-fsm-audit-trail",
+      "description": "Inspect a tenant-scoped A2A v1.0.1 task's CAS transition log, verify its SHA-256 artifact chain, and render a Mermaid stateDiagram-v2 trace.",
+      "arguments": [
+        "tenant_id",
+        "task_id"
+      ],
+      "text": "Call `orchestrator_inspect_task_lineage` for tenant `${arguments.tenant_id}` and task `${arguments.task_id}`, verify `chain_valid`, and render `stateDiagram-v2` via `orchestrator_render_mermaid_trace`."
+    }
+  ],
+  "server": {
+    "type": "python",
+    "entry_point": "a2a_orchestrator_launcher.py",
+    "mcp_config": {
+      "command": "python",
+      "args": [
+        "-B",
+        "${__dirname}/a2a_orchestrator_launcher.py"
+      ],
+      "env": {
+        "A2A_ORCHESTRATOR_DB_PATH": "${user_config.db_path}"
+      }
+    }
+  }
+}
