@@ -72,8 +72,9 @@ Download `a2a-task-orchestrator-mcp.mcpb` from the [Latest GitHub Release](https
 ### 2. Python Package / `mcpServers` Config (Claude Desktop, Cursor, Windsurf, VS Code)
 
 ```bash
-pip install a2a-task-orchestrator-mcp
-a2a-task-orchestrator-mcp selftest --json
+# Works immediately with zero install (0 external dependencies)
+uvx --from https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp/releases/latest/download/a2a_task_orchestrator_mcp-1.0.0-py3-none-any.whl a2a-task-orchestrator-mcp selftest --json
+claude mcp add a2a-task-orchestrator -- uvx --from https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp/releases/latest/download/a2a_task_orchestrator_mcp-1.0.0-py3-none-any.whl a2a-task-orchestrator-mcp-server
 ```
 
 ```json

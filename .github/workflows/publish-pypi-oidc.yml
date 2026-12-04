@@ -1,0 +1,42 @@
+name: Publish to PyPI (OIDC Trusted Publisher)
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish-pypi:
+    name: Build sdist + wheel & Publish (a2a-task-orchestrator-mcp)
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/p/a2a-task-orchestrator-mcp
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build wheel and source distribution
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python -m pip install --upgrade pip build
+          python -B -m build
+
+      - name: Publish distribution to PyPI via GitHub OIDC
+        continue-on-error: ${{ github.event_name != 'workflow_dispatch' }}
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
+          attestations: true
