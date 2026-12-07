@@ -12,6 +12,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981" alt="MIT License" /></a>
 </p>
 
+[![MCP Guard: Verified](https://img.shields.io/badge/MCP_Guard-Verified-00c853?logo=shield&logoColor=white)](https://github.com/khoap1220-hue/mcp-tool-guard)
+
+> 🛡️ **Security Audited by [mcp-tool-guard](https://github.com/khoap1220-hue/mcp-tool-guard)** — scan your own Claude Code / Cursor / MCP configs offline in 1 second.
+
 **`a2a-task-orchestrator-mcp`** (`v1.0.0`) is a **zero-dependency (`dependencies = []`, 100% Python >= 3.10 stdlib)** **SQLite-WAL A2A `v1.0.1` Task Finite State Machine Orchestrator**, **Multi-Agent `agent-card` Execution DAG Validator**, and **SSRF / Replay-Safe Push-Webhook Guard** packaged as a 1-click `.mcpb` v0.3 desktop bundle.
 
 Multi-agent A2A deployments routinely fail in production due to TOCTOU task-state resurrection races, cross-tenant state leakage, confused-deputy scope escalation across delegated `agent-card` nodes, and SSRF/replay vulnerabilities in `pushNotificationConfig` webhooks. `a2a-task-orchestrator-mcp` enforces deterministic state, topology, and webhook invariants locally in `< 30ms` cold-boot latency with zero `pip` C-extension friction:
